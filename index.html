@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Siva 💙 Akshal</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Poppins";
+        color: white;
+        overflow-x: hidden;
+        background: black;
+        scroll-behavior: smooth;
+      }
+      #bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3; /* bg vida keela irukkum */
+  filter: brightness(40%);
+}
+     
+      /* 🌌 BACKGROUND */
+      .bg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background-size: 400% 400%;
+        animation: bgMove 12s ease infinite;
+        z-index: -2;
+      }
+      @keyframes bgMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* ✨ PARTICLES */
+      .particle {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: #00c3ff;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: float 10s linear infinite;
+      }
+      @keyframes float {
+        from {
+          transform: translateY(100vh);
+        }
+        to {
+          transform: translateY(-10vh);
+        }
+      }
+
+      /* 💙 HEARTS */
+      .heartFloat {
+        position: fixed;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+      }
+      @keyframes floatUp {
+        from {
+          transform: translateY(100vh);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+
+      /* 🎬 CINEMATIC */
+      .section {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transform: scale(0.9) translateY(80px);
+        filter: blur(5px);
+        transition: 1.2s;
+      }
+      .section.show {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+
+      /* CARD */
+      .card {
+        background: rgba(255, 255, 255, 0.07);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 40px rgba(0, 195, 255, 0.3);
+        text-align: center;
+      }
+
+      /* NAME */
+      .name {
+        text-align: center;
+        font-family: "Great Vibes";
+        font-size: 70px;
+        color: #00c3ff;
+        text-shadow: 0 0 30px #00c3ff;
+      }
+
+      /* BUTTON */
+      .btn {
+        padding: 12px 25px;
+        margin: 10px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+      }
+      .yes {
+        background: #00c3ff;
+        color: black;
+      }
+      .no {
+        border: 1px solid #00c3ff;
+        background: transparent;
+        color: #00c3ff;
+      }
+
+      /* QUIZ */
+      .option {
+        display: block;
+        width: 260px;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 12px;
+        background: #1c3ec5;
+      }
+      .option:hover {
+        background: #00c3ff;
+        color: rgb(71, 41, 238);
+      }
+
+      /* 📸 CAROUSEL */
+      .carousel {
+        width: 350px;
+        height: 230px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .carousel img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+        transition: 1s;
+      }
+      .carousel img.active {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 0 30px #00c3ff;
+        animation: heartbeat 1.5s infinite;
+      }
+      @keyframes heartbeat {
+        50% {
+          transform: translate(-50%, -50%) scale(1.1);
+        }
+      }
+
+      /* 💬 CHAT */
+      .chat {
+        background: #111;
+        padding: 15px;
+        border-radius: 10px;
+        max-width: 300px;
+      }
+      .msg {
+        background: #222;
+        padding: 10px;
+        border-radius: 10px;
+        margin: 5px;
+      }
+      .me {
+        background: #00c3ff;
+        color: black;
+        text-align: right;
+      }
+
+      /* 💍 RING */
+      .ring {
+        font-size: 50px;
+        animation: ringPop 1.5s infinite;
+      }
+      @keyframes ringPop {
+        50% {
+          transform: scale(1.3);
+        }
+      }
+
+      /* 🎬 SPOTLIGHT */
+      .spotlight {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at center,
+          transparent 20%,
+          black 80%
+        );
+        opacity: 0;
+        transition: 1s;
+        pointer-events: none;
+      }
+      .spotlight.active {
+        opacity: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+     
+      <video autoplay muted loop id="bgVideo">
+      <source src="vid.mp4" type="video/mp4">
+      </video>
+    <div class="bg"></div>
+    <div class="spotlight" id="spotlight"></div>
+
+    <h1 class="name">Siva 💙 Akshal</h1>
+
+    <!-- 💍 PROPOSAL -->
+    <section class="section">
+      <div class="card">
+        <h2>Will You Be Mine Forever? 💙</h2>
+        <button class="btn yes" onclick="start()">YES 💙</button>
+        <button class="btn no" id="noBtn">NO 😅</button>
+      </div>
+    </section>
+
+    <!-- ❤️ LOVE -->
+    <section class="section" id="loveSection">
+      <div class="card">
+        <h1 id="loveText"></h1>
+      </div>
+    </section>
+
+    <!-- 🎧 AUDIO -->
+    <section class="section">
+      <div class="card">
+        <h2>Play this is for you💙</h2>
+        <button class="btn yes" onclick="playAudio()">Play 🎧</button>
+        <audio id="audio1"><source src="siv.mp3" /></audio>
+        
+      </div>
+    </section>
+
+    <!-- 💬 CHAT -->
+    <section class="section">
+      <div class="card">
+        <h2>Our Chat 💬</h2>
+        <div class="chat">
+          <div class="msg">oii 😊</div>
+          <div class="msg me">sollu pahh💙</div>
+          <div class="msg">love you a lot di my dear loosu pondati</div>
+          <div class="msg me">love you pah💙</div>
+          <div class="msg">Bayapudadha papa 😊</div>
+          <div class="msg">you can throw me anywhere 😊</div>
+          <div class="msg me">Mmm💙</div
+          <div class="msg">You can get my all thing 😊</div>
+          <div class="msg">and you can get me everywhere😊</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧠 QUIZ -->
+    <section class="section">
+      <div class="card">
+        <h2>IDHUKULLAM ANSWER PANNU APO DHA ADUTHU POGA MUDIYUM😏</h2>
+        <p id="progress"></p>
+        <p id="q"></p>
+        <div id="opt"></div>
+        <p id="feedback"></p>
+        <p id="scoreBoard"></p>
+        <button
+          id="nextBtn"
+          class="btn yes"
+          onclick="nextQ()"
+          style="display: none"
+        >
+          Next ➡
+        </button>
+      </div>
+    </section>
+
+    <!-- 📸 PHOTOS -->
+    <section class="section" id="photoSection" style="display: none">
+      <div class="card">
+        <h2>Our Memories 💙</h2>
+        <div class="carousel" id="carousel">
+          <img src="s1.jpeg" />
+          <img src="s2.jpeg" />
+          <img src="s3.jpeg" />
+          <img src="s4.jpeg" />
+          <img src="s5.jpeg" />
+          <img src="s6.jpeg" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 💍 FINAL -->
+    <section class="section" id="finalSection" style="display: none">
+      <div class="card">
+        <h1 id="finalText"></h1>
+        <div class="ring">💍</div>
+        <button class="btn yes" onclick="finalYes()">YES 💙</button>
+      </div>
+    </section>
+
+    <!-- 💙 AFTER -->
+    <section class="section" id="afterYes" style="display: none">
+      <h1 id="afterMsg"></h1>
+    </section>
+
+    <script>
+      /* particles */
+      for (let i = 0; i < 40; i++) {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.style.left = Math.random() * 100 + "%";
+        document.body.appendChild(p);
+      }
+
+      /* hearts */
+      setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heartFloat";
+        h.innerHTML = "💙";
+        h.style.left = Math.random() * 100 + "%";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }, 500);
+
+      /* scroll */
+      const sections = document.querySelectorAll(".section");
+      window.addEventListener("scroll", () => {
+        sections.forEach((sec) => {
+          if (window.scrollY > sec.offsetTop - 300) {
+            sec.classList.add("show");
+          }
+        });
+      });
+
+      /* no btn */
+      noBtn.onmouseover = function () {
+        this.style.position = "absolute";
+        this.style.left = Math.random() * 80 + "%";
+        this.style.top = Math.random() * 80 + "%";
+      };
+
+      /* start */
+      function start() {
+        loveSection.scrollIntoView({ behavior: "smooth" });
+        typeLove();
+      }
+
+      /* typing */
+      let text = "You are my happiness 💙 My forever 💍 Stay with me I can do and show everything for you";
+      let ti = 0;
+      function typeLove() {
+        if (ti < text.length) {
+          loveText.innerHTML += text.charAt(ti);
+          ti++;
+          setTimeout(typeLove, 40);
+        }
+      }
+
+      /* audio */
+      function playAudio() {
+        audio1.play();
+      }
+
+      /* quiz */
+      const quiz = [
+        {
+          q: "Ne sollu enkitta pudicha visiyam enna?",
+          options: ["Naughtyness", "My Love", "Toxicness", "Nothing"],
+          correct: 1,
+        },
+        {
+          q: "which is My favorite?",
+          options: ["You", "Food", "Friends", "Travel"],
+          correct: 0,
+        },
+        {
+          q: "Enkitta Pudikkadha visiyam enna  irukku sollu?",
+          options: ["Anger", "Cry", "Childish", "Me"],
+          correct: 0,
+        },
+        {
+          q: "Enkuda Survive panna ne ready ya?",
+          options: ["Ama di", "Yosikkanum"],
+          correct: 0,
+        },
+        {
+          q: "Who am I?",
+          options: ["Friend", "Love", "Wife", "Everthing"],
+          correct: 3,
+        },
+      ];
+
+      let i = 0,
+        score = 0;
+
+      function load() {
+        let cur = quiz[i];
+        progress.innerText = `Q ${i + 1}/5`;
+        q.innerText = cur.q;
+        opt.innerHTML = "";
+        feedback.innerText = "";
+        nextBtn.style.display = "none";
+
+        cur.options.forEach((o, index) => {
+          opt.innerHTML += `<button class="option" onclick="check(${index})">${o}</button>`;
+        });
+      }
+
+      function check(ans) {
+        let correct = quiz[i].correct;
+        let btns = document.querySelectorAll(".option");
+
+        btns.forEach((b, index) => {
+          b.disabled = true;
+          if (index === correct) {
+            b.style.background = "#00c3ff";
+          }
+          if (index === ans && ans !== correct) {
+            b.style.background = "red";
+          }
+        });
+
+        if (ans === correct) {
+          score++;
+          feedback.innerText = "Correct 💙";
+        } else {
+          feedback.innerText = "Wrong 😅";
+        }
+
+        scoreBoard.innerText = `Score: ${score}`;
+        nextBtn.style.display = "block";
+      }
+
+      function nextQ() {
+        i++;
+        if (i < quiz.length) {
+          load();
+        } else {
+          scoreBoard.innerText = `Final Score: ${score}/5`;
+
+          setTimeout(() => {
+            photoSection.style.display = "flex";
+            photoSection.scrollIntoView({ behavior: "smooth" });
+            startCarousel();
+          }, 1000);
+
+          setTimeout(() => {
+            finalSection.style.display = "flex";
+            finalSection.scrollIntoView({ behavior: "smooth" });
+            typeFinal();
+          }, 5000);
+        }
+      }
+      load();
+
+      /* carousel */
+      let current = 0;
+      function startCarousel() {
+        let imgs = document.querySelectorAll("#carousel img");
+        function show() {
+          imgs.forEach((img) => img.classList.remove("active"));
+          imgs[current].classList.add("active");
+          current = (current + 1) % imgs.length;
+        }
+        show();
+        setInterval(show, 2500);
+      }
+
+      /* final typing */
+      let finalMsg = "I Love You... Will You Marry Me? 💍";
+      let fi = 0;
+      function typeFinal() {
+        if (fi < finalMsg.length) {
+          finalText.innerHTML += finalMsg.charAt(fi);
+          fi++;
+          setTimeout(typeFinal, 40);
+        }
+      }
+
+      /* after typing */
+      let afterText = "Thank you so much da pahh....U did lot's of things for me💙kanddippa unna nalla pathuppen... Trust me. I love you so much pahh 💍";
+      let ai = 0;
+
+      /* final yes */
+      function finalYes() {
+        document.getElementById("spotlight").classList.add("active");
+
+        setTimeout(() => {
+          afterYes.style.display = "flex";
+          afterYes.scrollIntoView({ behavior: "smooth" });
+          typeAfter();
+        }, 1500);
+      }
+
+      function typeAfter() {
+        if (ai < afterText.length) {
+          afterMsg.innerHTML += afterText.charAt(ai);
+          ai++;
+          setTimeout(typeAfter, 40);
+        }
+      }
+    </script>
+  </body>
+</html>
